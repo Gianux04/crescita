@@ -310,6 +310,9 @@ label{display:block;font-size:1.05rem;margin:1.1rem 0 .4rem}
 
 <div id="set" class="panel hide"><div class="inner">
   <div class="row"><h1>Impostazioni</h1><button id="setClose" class="btn" type="button">Fatto</button></div>
+  <div id="fsBox"><h3>Schermo intero</h3>
+  <p>Nasconde la barra del browser e i tasti in basso. Dopo un riavvio della pagina torna al primo tocco. Per uscire, scorri dal bordo e premi indietro.</p>
+  <button id="fsBtn" class="btn sec" type="button" style="margin-top:.8rem"></button></div>
   <h3>Stile</h3><div id="hSt" class="wrap"></div><div id="hCo" class="wrap"></div>
   <h3>Orologio a tutto schermo</h3><p>Si apre toccando l'ora. Un altro tocco torna alla home.</p><div id="cSt" class="wrap"></div><div id="cCo" class="wrap"></div>
   <h3>Esame nel cerchio grande</h3>
@@ -965,6 +968,18 @@ function fit(){
   else{R.className='';R.style.fontSize=Math.min(w/64,h/46)+'px'}
 }
 window.addEventListener('resize',fit,false);
+
+/* ---- schermo intero ---- */
+var DE=document.documentElement,fsGo=DE.requestFullscreen||DE.webkitRequestFullscreen||DE.webkitRequestFullScreen,fsEx=document.exitFullscreen||document.webkitExitFullscreen||document.webkitCancelFullScreen,fsTry=true;
+function fsIs(){return!!(document.fullscreenElement||document.webkitFullscreenElement||document.webkitCurrentFullScreenElement)}
+function fsEnter(){try{var p=fsGo.call(DE,{navigationUI:'hide'});if(p&&p['catch'])p['catch'](function(){})}catch(e){}}
+function fsDraw(){$('fsBtn').textContent=fsIs()?'Esci da schermo intero':'Attiva schermo intero'}
+show('fsBox',!!fsGo);fsDraw();
+$('fsBtn').onclick=function(ev){ev.stopPropagation();if(fsIs()){put('fs',null);fsEx.call(document)}else{put('fs',1);fsTry=false;fsEnter()}};
+// il browser lo permette solo dopo un tocco: riprova una volta a ogni apertura della pagina
+document.addEventListener('click',function(){if(fsGo&&get('fs')&&fsTry&&!fsIs()&&(sess||demo)){fsTry=false;fsEnter()}},false);
+document.addEventListener('fullscreenchange',function(){fsDraw();setTimeout(fit,150)},false);
+document.addEventListener('webkitfullscreenchange',function(){fsDraw();setTimeout(fit,150)},false);
 
 /* ---- avvio ---- */
 function logout(){epoch++;sess=null;demo=false;data=null;busy={};put('sess',null);put('data',null);show('set',false);show('app',false);stopPrev();snd.pause();dayEv=null;ringing=false;put('ringing',null);show('ring2',false);show('alm',false);if(helloAt)helloClose();calClose();evs={};bigOn=false;show('big',false);show('login',true)}
