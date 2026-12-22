@@ -69,7 +69,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 .stat.grow{-webkit-flex:1;flex:1;min-width:0;padding-right:0}
 .stat b{display:block;font-size:1.5rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.3}
 .stat small{font-size:.95rem;color:~dim~;display:block}
-#msg{position:fixed;left:50%;bottom:1.2rem;-webkit-transform:translateX(-50%);transform:translateX(-50%);background:~ink~;color:~bg~;font-size:1.05rem;font-weight:500;padding:.7rem 1.3rem;border-radius:2rem;z-index:30;max-width:90%}
+#msg{position:fixed;left:50%;bottom:1.2rem;-webkit-transform:translateX(-50%);transform:translateX(-50%);background:~ink~;color:~bg~;font-size:1.05rem;font-weight:500;padding:.7rem 1.3rem;border-radius:2rem;z-index:50;max-width:90%}
 
 /* verticale */
 .port #main{-webkit-flex-direction:column;flex-direction:column}
@@ -189,6 +189,41 @@ label{display:block;font-size:1.05rem;margin:1.1rem 0 .4rem}
 .phone #calHd h1{font-size:1.4rem}
 .phone #calHd .ic{margin-left:.4rem}
 
+/* sveglia */
+#almBtn{width:auto;min-width:3.4rem;border-radius:1.7rem;padding:0 .95rem;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center}
+#almBtn svg{margin:0}
+#almLbl{font-size:1.15rem;font-weight:600;padding-left:.5rem;white-space:nowrap}
+#almBtn.warn{background:~acc~;color:~on~}
+.phone #almLbl{display:none}
+.phone .ic{margin-left:.35rem;width:2.9rem;height:2.9rem}
+.phone #almBtn{min-width:2.9rem;padding:0 .7rem}
+.phone #dateBox{margin-left:.6rem}
+.phone #dateTxt{font-size:.95rem}
+.toggle{width:5.4rem;height:3rem;border-radius:1.5rem;background:~trk~;position:relative;-webkit-flex:none;flex:none}
+.toggle i{position:absolute;left:.35rem;top:.35rem;width:2.3rem;height:2.3rem;border-radius:50%;background:~dim~}
+.toggle.on{background:~acc~}.toggle.on i{left:2.75rem;background:~on~}
+.big2{font-size:2.6rem!important;font-weight:600;height:4.6rem!important;text-align:center;width:7rem!important}
+.day{width:3.4rem;padding:0;text-align:center}
+.full{position:fixed;left:0;top:0;right:0;bottom:0;background:~bg~;color:~ink~;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center}
+#ring2{z-index:40}#hello{z-index:35;padding:3rem 4rem}
+.rL{width:42%;text-align:center;padding:0 1.5rem}
+#rT{font-size:8.4rem;line-height:1;font-weight:600;letter-spacing:-.04em}
+#rM{font-size:1.5rem;line-height:1.35;margin-top:1.2rem;font-weight:500}
+#rE{font-size:1.2rem;min-height:3.4rem;margin-top:.8rem;color:~dim~}
+#rModel{width:10rem;height:10rem;margin:1.4rem auto 0}
+.pad{position:relative;width:27rem;height:27rem;touch-action:none;-webkit-flex:none;flex:none}
+.pad svg,#rModel svg{width:100%;height:100%;display:block}
+.pd{fill:~dim~}.pd.on{fill:~acc~}.pl{fill:none;stroke:~acc~;stroke-width:9;stroke-linecap:round;stroke-linejoin:round}
+.port .full{-webkit-flex-direction:column;flex-direction:column}
+.port .rL{width:100%;margin-bottom:1.5rem}
+.phone .pad{width:20rem;height:20rem}.phone #rT{font-size:5.6rem}.phone #hello{padding:1.5rem}
+#helloIn{width:100%;max-width:50rem}
+#helloIn h1{font-size:4.6rem;line-height:1.05;font-weight:600;letter-spacing:-.03em;margin-bottom:1.6rem}
+#helloIn p{font-size:1.75rem;line-height:1.35;padding:.9rem 0;border-top:1px solid ~line~}
+#helloIn p.say{color:~acc~;font-weight:600}
+#helloIn .row{margin-top:1.6rem}
+.phone #helloIn h1{font-size:2.8rem}.phone #helloIn p{font-size:1.25rem}
+
 /* orologio a tutto schermo */
 #big{position:fixed;left:0;top:0;right:0;bottom:0;background:#000;z-index:25;color:~ck~;text-align:center;cursor:pointer}
 #face{position:absolute;left:0;right:0;top:50%;-webkit-transform:translateY(-50%);transform:translateY(-50%);font-weight:600;font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}
@@ -224,7 +259,7 @@ label{display:block;font-size:1.05rem;margin:1.1rem 0 .4rem}
   <div id="top">
     <button id="clock" type="button" aria-label="Orologio a tutto schermo"></button>
     <div id="dateBox"><div id="dateTxt"></div><div id="meteo" class="dim"></div></div>
-    <button id="calBtn" class="ic" type="button" aria-label="Calendario"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6h14v14H5zM5 10.5h14M9 3.5V7M15 3.5V7"/></svg></button><button id="gear" class="ic" type="button" aria-label="Impostazioni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></svg></button>
+    <button id="almBtn" class="ic" type="button" aria-label="Sveglia"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 1.5h-15zM10 21h4"/></svg><span id="almLbl"></span></button><button id="calBtn" class="ic" type="button" aria-label="Calendario"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6h14v14H5zM5 10.5h14M9 3.5V7M15 3.5V7"/></svg></button><button id="gear" class="ic" type="button" aria-label="Impostazioni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></svg></button>
   </div>
   <div id="main">
     <div id="left">
@@ -293,6 +328,28 @@ label{display:block;font-size:1.05rem;margin:1.1rem 0 .4rem}
   <button id="cgear" type="button" aria-label="Stile orologio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></svg></button>
   <div id="cbar" class="hide"><div id="cSt2" class="wrap"></div><div id="cCo2" class="wrap"></div></div>
 </div>
+<div id="alm" class="panel hide"><div class="inner">
+  <div class="row"><h1>Sveglia</h1><button id="almX" class="btn" type="button">Fatto</button></div>
+  <div class="row" style="margin-top:1.6rem"><select id="aH" class="fld big2" aria-label="Ora"></select><span style="font-size:2.6rem;padding:0 .7rem;font-weight:600">:</span><select id="aM" class="fld big2" aria-label="Minuti"></select><span style="-webkit-flex:1;flex:1"></span><button id="aOn" class="toggle" type="button" aria-label="Sveglia attiva"><i></i></button></div>
+  <p id="aNext" style="margin-top:1rem"></p>
+  <div id="aDays" class="wrap"></div>
+  <h3>Come si spegne</h3>
+  <p>Il disegno si fa con il dito su 9 punti, come il blocco del telefono. Non c'è il tasto "posticipa".</p>
+  <div id="aMode" class="wrap"></div>
+  <p id="aModeTxt"></p>
+  <button id="aCode" class="btn sec" type="button" style="margin-top:.8rem">Imposta il mio codice</button>
+  <h3>Buongiorno a voce</h3>
+  <p>Appena la spegni, il tablet dice ora, meteo, esame e abitudini di oggi.</p>
+  <label for="aName">Come ti chiamo (facoltativo)</label><input id="aName" class="fld" type="text" maxlength="20" autocomplete="off">
+  <h3>Prova</h3>
+  <p>Fallo prima di fidarti, con il volume che userai la notte.</p>
+  <div style="margin-top:.8rem"><button id="aTest" class="btn sec" type="button" style="margin:0 .6rem .6rem 0">Fai suonare ora</button><button id="aTalk" class="btn sec" type="button">Ascolta il buongiorno</button></div>
+  <h3>Perché suoni davvero</h3>
+  <p>Il tablet deve restare acceso, in carica e su questa pagina. Se ricarichi la pagina, tocca lo schermo una volta: finché non lo fai il suono è bloccato e in alto compare "Tocca". Nei primi giorni tieni anche la sveglia del telefono.</p>
+</div></div>
+
+<div id="ring2" class="full hide"><div class="rL"><div id="rT"></div><div id="rM"></div><div id="rModel"></div><div id="rE"></div><button id="rX" class="btn sec hide" type="button">Annulla</button></div><div id="pad" class="pad"></div></div>
+<div id="hello" class="full hide"><div id="helloIn"><h1 id="hT"></h1><div id="hL"></div><div class="row"><button id="hAgain" class="btn sec" type="button" style="margin-right:.8rem">Riascolta</button><button id="hX" class="btn" type="button">Inizia la giornata</button></div></div></div>
 <div id="msg" class="hide"></div>
 
 <script>
@@ -406,7 +463,7 @@ function drawExam(){
   for(i=0;i<up.length;i++){if(up[i].k===mk)big=up[i];else if(pk.indexOf(up[i].k)>=0)s.push(up[i])}
   if(big)s.unshift(big); // senza scelta valida resta il più vicino tra quelli selezionati
   var none=!s.length;if(none)s=up.slice(0,1);
-  o.innerHTML='';
+  o.innerHTML='';heroEx=s[0]||null;
   if(!s.length){$('days').textContent='–';$('daysLbl').textContent='';$('exName').textContent='Nessun appello in programma';$('exDate').textContent='Aggiungi una data da Crescita';$('ring').setAttribute('stroke-dasharray','0 600');return}
   e=s[0];g=diff(e.day);
   $('days').className=g<2?'txt':'';
@@ -468,7 +525,7 @@ function meteo(){
   var c=get('city');if(!c){$('meteo').textContent='';return}
   xhr('GET','https://api.open-meteo.com/v1/forecast?latitude='+c.la+'&longitude='+c.lo+'&current=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=auto&forecast_days=1',{},null,function(s,j){
     if(s!==200||!j||!j.current||!j.daily){$('meteo').textContent='';return}
-    var r=j.daily.precipitation_probability_max[0];
+    var r=j.daily.precipitation_probability_max[0];W={at:Date.now(),t:Math.round(j.current.temperature_2m),c:j.current.weather_code,x:Math.round(j.daily.temperature_2m_max[0]),r:r};
     $('meteo').textContent=Math.round(j.current.temperature_2m)+'°, '+sky(j.current.weather_code)+'. Min '+Math.round(j.daily.temperature_2m_min[0])+'°, max '+Math.round(j.daily.temperature_2m_max[0])+'°'+(r===null?'':', pioggia '+r+'%');
   });
 }
@@ -633,6 +690,163 @@ $('calP').onclick=function(){calMove(-1)};$('calN').onclick=function(){calMove(1
 document.addEventListener('click',function(){touched=Date.now()},true);
 document.addEventListener('scroll',function(){touched=Date.now()},true);
 
+/* ---- sveglia ---- */
+var heroEx=null,W=null,ringing=false,testing=false,ringAt=0,snd=document.createElement('audio'),SIL='',RNG='',helloAt=0,talkId=0,rounds=0,need=0,fails=0,goal='',setting=0,firstCode='';
+snd.loop=true;snd.setAttribute('playsinline','');
+function alarm(){var a=get('alarm')||{};return{on:!!a.on,h:a.h===undefined?9:a.h,m:a.m||0,d:a.d||[1,1,1,1,1,1,1],mode:a.mode||'copia',code:a.code||'',name:a.name||'',last:a.last||''}}
+function setAlarm(k,v){var a=alarm();a[k]=v;put('alarm',a);drawAlarm()}
+function wav(sec,f){
+  var r=11025,n=Math.floor(sec*r),o=[],i,h=[82,73,70,70,0,0,0,0,87,65,86,69,102,109,116,32,16,0,0,0,1,0,1,0,r&255,r>>8,0,0,r&255,r>>8,0,0,1,0,8,0,100,97,116,97,0,0,0,0];
+  function le(p,v){for(var q=0;q<4;q++)h[p+q]=(v>>(8*q))&255}
+  le(4,36+n);le(40,n);
+  for(i=0;i<h.length;i++)o.push(String.fromCharCode(h[i]));
+  for(i=0;i<n;i++)o.push(String.fromCharCode(Math.max(0,Math.min(255,Math.round(128+127*f(i/r))))));
+  return'data:audio/wav;base64,'+btoa(o.join(''));
+}
+function beep(t){ // quattro note che salgono, poi una pausa
+  var k=Math.floor(t/.22),x=t-k*.22,F=[784,988,1175,1568];if(k>7||x>.18)return 0;
+  var w=2*Math.PI*F[k%4]*t,e=Math.min(1,x/.008)*Math.min(1,(.18-x)/.03);
+  return e*(k<4?.6:.95)*(Math.sin(w)*.7+Math.sin(2*w)*.2+Math.sin(3*w)*.15);
+}
+function play(ring){
+  if(!SIL){SIL=wav(1,function(){return 0});RNG=wav(2.4,beep)}
+  var u=ring?RNG:SIL;if(snd._u!==u){snd.src=u;snd._u=u}
+  var p;try{p=snd.play()}catch(e){}if(p&&p['catch'])p['catch'](function(){});
+}
+// un suono muto tiene sbloccato l'audio fino al mattino: i browser lo permettono solo dopo un tocco
+function arm(){
+  if(ringing){if(snd.paused)play(true);return}
+  if(alarm().on&&(sess||demo)&&/hide/.test($('hello').className)){if(snd.paused)play(false)}
+}
+document.addEventListener('touchend',arm,false);document.addEventListener('click',function(){arm();awake();setTimeout(drawPill,300)},false);
+var lock=null;
+function awake(){if(lock||!navigator.wakeLock||document.hidden)return;navigator.wakeLock.request('screen').then(function(l){lock=l;l.addEventListener('release',function(){lock=null})},function(){})}
+document.addEventListener('visibilitychange',awake,false);
+
+function nextAlarm(){
+  var a=alarm(),n=new Date(),i,d;if(!a.on)return null;
+  for(i=0;i<8;i++){d=new Date(n.getFullYear(),n.getMonth(),n.getDate()+i,a.h,a.m);if(d>n&&a.d[(d.getDay()+6)%7])return{d:d,i:i}}
+  return null;
+}
+function hhmm(a){return p2(a.h)+':'+p2(a.m)}
+var pillK='';
+function drawPill(){
+  var a=alarm(),x=nextAlarm(),bad=!!x&&snd.paused&&!ringing,k=!x?'':bad?'Tocca':hhmm(a);
+  if(k===pillK)return;pillK=k;$('almLbl').textContent=k;show('almLbl',!!k);$('almBtn').className='ic'+(bad?' warn':'');
+}
+function drawAlarm(){
+  var a=alarm(),x=nextAlarm(),b=$('aDays'),i,G=['lun','mar','mer','gio','ven','sab','dom'],M=[['copia','Disegni da copiare'],['mio','Il mio codice']];
+  $('aH').value=a.h;$('aM').value=a.m;$('aOn').className='toggle'+(a.on?' on':'');$('aOn').setAttribute('aria-pressed',a.on?'true':'false');
+  $('aNext').textContent=!a.on?'Sveglia spenta.':x?'Suona '+(x.i===0?'oggi':x.i===1?'domani':longD(x.d))+' alle '+hhmm(a)+'.':'Scegli almeno un giorno.';
+  b.innerHTML='';for(i=0;i<7;i++)(function(i){var c=el('button','chip day'+(a.d[i]?' on':''),G[i]);c.type='button';c.setAttribute('aria-pressed',a.d[i]?'true':'false');c.onclick=function(){var d=alarm().d.slice();d[i]=d[i]?0:1;setAlarm('d',d)};b.appendChild(c)})(i);
+  b=$('aMode');b.innerHTML='';for(i=0;i<2;i++)(function(m){var c=el('button','chip'+(a.mode===m[0]?' on':''),m[1]);c.type='button';c.setAttribute('aria-pressed',a.mode===m[0]?'true':'false');c.onclick=function(){if(m[0]==='mio'&&!alarm().code)askCode();else setAlarm('mode',m[0])};b.appendChild(c)})(M[i]);
+  $('aModeTxt').textContent=a.mode==='copia'?'Ogni mattina 3 disegni diversi: non si fanno a occhi chiusi.':'Sempre lo stesso disegno, scelto da te. Se lo sbagli 5 volte passi ai disegni da copiare, così non resti bloccato.';
+  $('aCode').textContent=a.code?'Cambia il mio codice':'Imposta il mio codice';
+  if(document.activeElement!==$('aName'))$('aName').value=a.name;
+  pillK=null;drawPill();
+}
+(function(){var i,o;for(i=0;i<24;i++){o=el('option','',p2(i));o.value=i;$('aH').appendChild(o)}for(i=0;i<60;i++){o=el('option','',p2(i));o.value=i;$('aM').appendChild(o)}})();
+$('aH').onchange=function(){setAlarm('h',+$('aH').value)};$('aM').onchange=function(){setAlarm('m',+$('aM').value)};
+$('aOn').onclick=function(){var on=!alarm().on;setAlarm('on',on);if(!on)snd.pause()};
+$('aName').onchange=function(){var a=alarm();a.name=$('aName').value.replace(/^\s+|\s+$/g,'');put('alarm',a)};
+$('aCode').onclick=function(){askCode()};
+$('almBtn').onclick=function(){drawAlarm();show('alm',true);$('alm').scrollTop=0};
+$('almX').onclick=function(){$('aName').blur();show('alm',false)};
+$('aTest').onclick=function(){testing=true;ringStart()};
+$('aTalk').onclick=function(){hello()};
+
+/* disegno 3x3 */
+function pts(c){var o=[],i,n;for(i=0;i<c.length;i++){n=+c.charAt(i);o.push((50+100*(n%3))+','+(50+100*Math.floor(n/3)))}return o}
+function grid(c,extra){
+  var h='<svg viewBox="0 0 300 300">',i,p=pts(c);if(extra)p.push(extra);
+  if(p.length>1)h+='<polyline class="pl" points="'+p.join(' ')+'"/>';
+  for(i=0;i<9;i++)h+='<circle class="pd'+(c.indexOf(''+i)>=0?' on':'')+'" cx="'+(50+100*(i%3))+'" cy="'+(50+100*Math.floor(i/3))+'" r="'+(c.charAt(0)===''+i?19:13)+'"/>';
+  return h+'</svg>';
+}
+var cur='',drawing=false;
+function at(e){var t=e.touches&&e.touches[0]||e,r=$('pad').getBoundingClientRect();return[(t.clientX-r.left)/r.width*300,(t.clientY-r.top)/r.height*300]}
+function hit(p){
+  var i,x,y,l,m;for(i=0;i<9;i++){x=p[0]-50-100*(i%3);y=p[1]-50-100*Math.floor(i/3);
+    if(x*x+y*y<1225&&cur.indexOf(''+i)<0){
+      if(cur){l=+cur.charAt(cur.length-1);m=(l+i)/2;if(l%3+i%3===2*(m%3)&&m===Math.floor(m)&&Math.floor(l/3)+Math.floor(i/3)===2*Math.floor(m/3)&&cur.indexOf(''+m)<0)cur+=m}
+      cur+=i;
+    }}
+}
+function pStart(e){if(e.preventDefault)e.preventDefault();drawing=true;cur='';pMove(e)}
+function pMove(e){if(!drawing)return;if(e.preventDefault)e.preventDefault();var p=at(e);hit(p);$('pad').innerHTML=grid(cur,cur?p[0]+','+p[1]:'')}
+function pEnd(e){if(!drawing)return;drawing=false;if(e&&e.preventDefault&&e.type==='touchend')e.preventDefault();var c=cur;cur='';$('pad').innerHTML=grid('');if(c)done3(c)}
+(function(){var p=$('pad'),o={passive:false};p.addEventListener('touchstart',pStart,o);p.addEventListener('touchmove',pMove,o);p.addEventListener('touchend',pEnd,o);p.addEventListener('touchcancel',function(){drawing=false;cur='';p.innerHTML=grid('')},false);p.addEventListener('mousedown',pStart,false);document.addEventListener('mousemove',pMove,false);document.addEventListener('mouseup',pEnd,false)})();
+function randomCode(){ // solo passi tra punti vicini, così la linea da copiare è chiara
+  var c,l,o,i,n,L=5+Math.floor(Math.random()*2);
+  do{c=''+Math.floor(Math.random()*9);while(c.length<L){l=+c.charAt(c.length-1);o=[];for(i=0;i<9;i++)if(c.indexOf(''+i)<0&&Math.abs(i%3-l%3)<2&&Math.abs(Math.floor(i/3)-Math.floor(l/3))<2)o.push(i);if(!o.length)break;n=o[Math.floor(Math.random()*o.length)];c+=n}}while(c.length<L||c===goal);
+  return c;
+}
+function padUI(m,e){$('rM').textContent=m;$('rE').textContent=e||'';$('rModel').innerHTML=goal?grid(goal):'';show('rModel',!!goal);$('pad').innerHTML=grid('')}
+function nextGoal(e){goal=randomCode();padUI('Copia il disegno ('+(rounds+1)+' di '+need+'). Parti dal punto più grande.',e)}
+function askCode(){setting=1;firstCode='';goal='';$('rT').textContent='Codice';padUI('Disegna il tuo codice: almeno 4 punti.');show('rX',true);show('ring2',true)}
+$('rX').onclick=function(){setting=0;show('ring2',false)};
+function done3(c){
+  if(setting){
+    if(c.length<4){padUI('Disegna il tuo codice: almeno 4 punti.','Troppo corto.');setting=1;return}
+    if(setting===1){firstCode=c;setting=2;padUI('Ripetilo per conferma.');return}
+    if(c!==firstCode){setting=1;padUI('Disegna il tuo codice: almeno 4 punti.','Non coincidono: ricomincia.');return}
+    setting=0;setAlarm('code',c);setAlarm('mode','mio');show('ring2',false);say('Codice salvato.');return;
+  }
+  if(!ringing)return;
+  if(goal){
+    if(c!==goal){$('rE').textContent='Non è uguale. Riprova.';return}
+    rounds++;if(rounds<need){nextGoal('Giusto.');return}
+  }else if(c!==alarm().code){
+    fails++;if(fails>=5){rounds=0;need=5;nextGoal('Codice sbagliato 5 volte: copia questi.');return}
+    $('rE').textContent='Codice sbagliato. Tentativi rimasti: '+(5-fails)+'.';return;
+  }
+  ringStop();hello();
+}
+function ringStart(){
+  var a=alarm();ringing=true;ringAt=Date.now();fails=0;rounds=0;need=3;goal='';setting=0;hush();
+  show('hello',false);show('rX',false);meteo();load();
+  if(a.mode==='mio'&&a.code)padUI('Disegna il tuo codice per spegnere.');else nextGoal();
+  $('rT').textContent=$('clock').textContent;show('ring2',true);play(true);
+}
+function ringStop(){ringing=false;testing=false;snd.pause();show('ring2',false);show('alm',false);show('set',false);calClose();bigOn=false;awakeUntil=Date.now()+36e5;put('ringing',null)}
+function alarmTick(n){
+  if(!sess&&!demo)return;
+  var a=alarm(),k=iso(n)+' '+hhmm(a),t=new Date(n.getFullYear(),n.getMonth(),n.getDate(),a.h,a.m),late=n-t;
+  if(!ringing&&a.on&&a.d[(n.getDay()+6)%7]&&late>=0&&late<3e5&&a.last!==k){a.last=k;put('alarm',a);put('ringing',Date.now());testing=false;ringStart()}
+  if(!ringing&&get('ringing')){if(Date.now()-get('ringing')<9e5)ringStart();else put('ringing',null)} // pagina ricaricata mentre suonava
+  if(ringing){$('rT').textContent=p2(n.getHours())+':'+p2(n.getMinutes());if(snd.paused)play(true);if(Date.now()-ringAt>9e5){ringStop();say('Sveglia fermata dopo 15 minuti.',6e4)}}
+  if(helloAt&&Date.now()-helloAt>3e5)helloClose();
+  drawPill();
+}
+
+/* ---- buongiorno a voce ---- */
+function lines(){
+  var n=new Date(),w=words(n.getHours(),n.getMinutes()),o=[],d=iso(today()),i,g,l=[];
+  o.push(w[0]+' '+w[1]+(n.getMinutes()?' '+w[2]:'')+' di '+longD(n)+'.');
+  if(W&&Date.now()-W.at<216e5)o.push('Fuori '+(W.t===1?'c\u2019è 1 grado':'ci sono '+W.t+' gradi')+', '+sky(W.c)+'. Massima '+W.x+(W.r===null?'':', probabilità di pioggia '+W.r+' per cento')+'.');
+  if(heroEx){g=diff(heroEx.day);o.push(g===0?'Oggi hai l\u2019esame: '+heroEx.n+'.':g===1?'Domani hai l\u2019esame: '+heroEx.n+'.':'Mancano '+g+' giorni all\u2019esame di '+heroEx.n+'.')}
+  if(data){for(i=0;i<data.habits.length;i++)if(has(d,data.habits[i].id)<0)l.push(data.habits[i].name);
+    if(l.length)o.push((l.length===1?'Ti resta una cosa da fare: ':'Oggi hai '+l.length+' cose da fare: ')+l.join(', ')+'.');else if(data.habits.length)o.push('Hai già fatto tutte le abitudini di oggi.')}
+  return o;
+}
+function hush(){talkId++;try{if(window.speechSynthesis)speechSynthesis.cancel()}catch(e){}}
+function speak(L){
+  hush();var id=talkId,S=window.speechSynthesis,ps=$('hL').children;
+  function mark(i){for(var j=0;j<ps.length;j++)ps[j].className=j===i?'say':''}
+  if(!S||!window.SpeechSynthesisUtterance){if(window.fully&&fully.textToSpeech)fully.textToSpeech(L.join(' '),'it_IT');else say('Questo browser non ha la voce: prova con Safari o Chrome.',8000);return}
+  var v=S.getVoices(),it=null,i;for(i=0;i<v.length;i++)if(/^it/i.test(v[i].lang)){it=v[i];if(/it.IT/i.test(v[i].lang))break}
+  keep=[];
+  for(i=0;i<L.length;i++)(function(i){var u=new SpeechSynthesisUtterance(L[i]);u.lang='it-IT';if(it)u.voice=it;u.onstart=function(){if(id===talkId)mark(i-1)};if(i===L.length-1)u.onend=function(){if(id===talkId)mark(-1)};keep.push(u);S.speak(u)})(i);
+}
+var keep=[];
+function hello(){
+  var a=alarm(),L=lines(),b=$('hL'),i,h='Buongiorno'+(a.name?' '+a.name:'');snd.pause();
+  $('hT').textContent=h;b.innerHTML='';for(i=0;i<L.length;i++)b.appendChild(el('p','',L[i]));
+  show('hello',true);helloAt=Date.now();speak([h+'.'].concat(L));
+}
+function helloClose(){hush();helloAt=0;show('hello',false);arm()}
+$('hAgain').onclick=function(){hello()};$('hX').onclick=helloClose;
+
 /* ---- orologio e notte ---- */
 function isNight(h){var n=get('night')||{f:2,t:8};return n.f===n.t?false:n.f<n.t?(h>=n.f&&h<n.t):(h>=n.f||h<n.t)}
 function tick(){
@@ -642,6 +856,7 @@ function tick(){
   var nt=!!(sess||demo)&&isNight(n.getHours())&&Date.now()>awakeUntil,cls=(nt?'night':'')+(nt||bigOn?'':' hide');
   if($('big').className!==cls)$('big').className=cls;
   if(nt||bigOn)face();
+  alarmTick(n);
   if(calOn&&Date.now()-touched>18e4)calClose(); // dopo 3 minuti il muro torna alla home
   if(k!==lastDay){lastDay=k;draw();load()}
 }
@@ -656,8 +871,8 @@ function fit(){
 window.addEventListener('resize',fit,false);
 
 /* ---- avvio ---- */
-function logout(){epoch++;sess=null;demo=false;data=null;busy={};put('sess',null);put('data',null);show('set',false);show('app',false);calClose();evs={};bigOn=false;show('big',false);show('login',true)}
-function start(){show('login',false);show('app',true);data=demo?makeDemo():get('data');draw();load();meteo();tick()}
+function logout(){epoch++;sess=null;demo=false;data=null;busy={};put('sess',null);put('data',null);show('set',false);show('app',false);snd.pause();ringing=false;put('ringing',null);show('ring2',false);show('alm',false);if(helloAt)helloClose();calClose();evs={};bigOn=false;show('big',false);show('login',true)}
+function start(){show('login',false);show('app',true);data=demo?makeDemo():get('data');drawAlarm();draw();load();meteo();tick()}
 $('loginBox').onsubmit=function(ev){
   ev.preventDefault();var b=$('loginBtn');b.disabled=true;b.textContent='Accesso in corso';show('loginErr',false);
   auth('password',{email:$('em').value.replace(/\s/g,''),password:$('pw').value},function(s){
