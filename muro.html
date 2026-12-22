@@ -42,18 +42,19 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 #dots i{display:block;width:1.15rem;height:1.15rem;border-radius:50%;background:~dim~;opacity:.38;margin:.24rem}
 #dots i.now{background:~acc~;opacity:1}
 #dots i.end{background:none;border:.26rem solid ~acc~;opacity:1}
-#wBox{position:relative;overflow:hidden;display:block;width:100%;-webkit-flex:1;flex:1;min-height:0;text-align:left;color:#fff;border-radius:1.8rem;background:#33475a}
-#wBox .sc{position:absolute;right:0;top:0;height:100%;width:62%}
-#wIn{position:relative;height:100%;display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column;-webkit-justify-content:space-between;justify-content:space-between;padding:1.4rem 1.8rem 1.1rem}
-#wTop{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center}
-#wT{font-size:5.6rem;line-height:1;font-weight:600;letter-spacing:-.04em;margin-right:1.3rem}
-#wD{font-size:1.6rem;line-height:1.3;font-weight:500}
-#wBox .cv{display:block;width:100%;height:8.6rem}
-#wBox .none{color:#fff;padding:1.6rem 1.8rem}
-#todoBtn{display:block;width:100%;text-align:left;-webkit-flex:none;flex:none;background:~sur~;border-radius:1.8rem;margin-top:1.1rem;padding:1.2rem 1.8rem 1.3rem}
+#wBox{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-flex:none;flex:none;width:100%;overflow:hidden;text-align:left;background:~sur~;border-radius:1.8rem;padding:1.1rem 1.8rem}
+#wBox svg{width:3.1rem;height:3.1rem;-webkit-flex:none;flex:none;margin-right:1rem;color:~dim~}
+#wT{font-size:3rem;line-height:1;font-weight:600;letter-spacing:-.03em;margin-right:1.1rem}
+#wD{-webkit-flex:1;flex:1;min-width:0;font-size:1.3rem;line-height:1.3;font-weight:500}
+.wh{-webkit-flex:none;flex:none;text-align:center;padding-left:1.5rem;font-size:1.4rem;line-height:1.3;font-weight:600}
+.wh small{display:block;font-size:1.1rem;font-weight:500;color:~dim~}
+#wBox .none{font-size:1.4rem}
+#todoBtn{display:block;width:100%;text-align:left;-webkit-flex:1;flex:1;min-height:0;overflow:hidden;background:~sur~;border-radius:1.8rem;margin-top:1.1rem;padding:1.5rem 1.8rem}
+#todoBtn>span{display:block;height:100%}
 #todoBtn small{display:block;font-size:1.3rem;font-weight:500;color:~dim~;margin-bottom:.35rem}
-.td{display:-webkit-flex;display:flex;font-size:1.8rem;line-height:1.2;font-weight:500;padding:.3rem 0}
-.td i{-webkit-flex:none;flex:none;width:.8rem;height:.8rem;border-radius:50%;background:~acc~;margin:.68rem 1rem 0 0}
+.td{display:-webkit-flex;display:flex;font-size:2.35rem;line-height:1.2;font-weight:500;padding:.6rem 0}
+.sm .td{font-size:1.65rem;padding:.35rem 0}.sm .td i{margin-top:.6rem!important}
+.td i{-webkit-flex:none;flex:none;width:.8rem;height:.8rem;border-radius:50%;background:~acc~;margin:1rem 1.2rem 0 0}
 .td b{font-weight:600;color:~acc~;padding-right:.9rem;-webkit-flex:none;flex:none;}
 .td span{min-width:0;word-wrap:break-word}
 #tabs{display:-webkit-flex;display:flex;-webkit-flex:none;flex:none;-webkit-justify-content:center;justify-content:center}
@@ -78,36 +79,48 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 /* esami */
 .oE #clock{font-size:2.7rem;letter-spacing:-.02em}
 .oE #dateTxt{font-size:1.5rem}.oE #dateBox{margin-left:1.1rem}
-#eList{-webkit-flex:1;flex:1;min-height:0;display:-webkit-flex;display:flex;padding:1.3rem 0 1.6rem}
-.er{-webkit-flex:1;flex:1;min-width:0;display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column;-webkit-justify-content:space-between;justify-content:space-between;text-align:left;background:~sur~;border-radius:1.8rem;padding:1.8rem 1.8rem 1.5rem;margin-left:1.1rem}
-.er:first-child{margin-left:0}
-.er strong{display:block;font-size:2.1rem;line-height:1.15;font-weight:600}
-.er>div:first-child{min-height:7.2rem}
-.er em{display:block;font-style:normal;font-size:1.4rem;color:~dim~;margin-top:.4rem}
-.er .en{display:-webkit-flex;display:flex;-webkit-align-items:flex-end;align-items:flex-end;margin:1rem 0}
-.er .en b{font-size:7.6rem;line-height:.8;font-weight:700;letter-spacing:-.05em}
-.er .en b.txt{font-size:3.8rem;line-height:1;letter-spacing:-.02em}
-.er .en span{font-size:1.7rem;line-height:1;font-weight:500;padding-left:.7rem}
-.er .ef{font-size:1.4rem;line-height:1.3;font-weight:500;border-top:2px solid ~line~;padding-top:1rem}
-.er.big{background:~acc~;color:~on~}
-.er.big em{color:~on~}.er.big .ef{border-color:~on~}
-.n4 .er{padding:1.5rem 1.3rem}.n4 .er strong{font-size:1.65rem}.n4 .er .en b{font-size:5.6rem}
-#eFoot{-webkit-flex:none;flex:none;padding-bottom:1.3rem}
-#eTxt{display:-webkit-flex;display:flex;-webkit-align-items:baseline;align-items:baseline;font-size:1.6rem;font-weight:500}
-#sEx{-webkit-flex:1;flex:1;}
-#eSeg{display:-webkit-flex;display:flex;margin:.8rem 0 0 -.4rem}
-#eSeg i{-webkit-flex:1;flex:1;height:1.3rem;border-radius:.4rem;background:~trk~;margin-left:.4rem}
-#eSeg i.on{background:~acc~}
+#pgEsami{-webkit-flex-direction:row;flex-direction:row;-webkit-align-items:center;align-items:center;}
+#eCor{width:47%;-webkit-flex:none;flex:none;height:100%;position:relative;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center}
+#eLau{width:100%;height:100%}
+#eCor svg{width:100%;height:100%;display:block}
+.lf{fill:~trk~;stroke:~dim~;stroke-opacity:.45;stroke-width:1.5}
+.lf.on{fill:~acc~;stroke:none}.lf.nx{stroke:~acc~;stroke-opacity:1;stroke-width:3;stroke-dasharray:6 5}
+.lv{stroke:~bg~;stroke-width:2;fill:none;stroke-linecap:round;stroke-opacity:.55}.st{stroke:~dim~;stroke-opacity:.6;stroke-width:4;fill:none;stroke-linecap:round}
+.oE .lf.on{-webkit-animation:leaf .5s ease-out both;animation:leaf .5s ease-out both}
+.lf.new{-webkit-animation:leafnew 1s ease-in-out 5!important;animation:leafnew 1s ease-in-out 5!important}
+@-webkit-keyframes leaf{from{opacity:.12}to{opacity:1}}@keyframes leaf{from{opacity:.12}to{opacity:1}}
+@-webkit-keyframes leafnew{50%{opacity:.15}}@keyframes leafnew{50%{opacity:.15}}
+@media (prefers-reduced-motion:reduce){.oE .lf.on,.lf.new{-webkit-animation:none!important;animation:none!important}}
+#eMid{position:absolute;left:0;right:0;top:50%;-webkit-transform:translateY(-56%);transform:translateY(-56%);text-align:center}
+#eMid b{display:block;font-size:8.6rem;line-height:.85;font-weight:700;letter-spacing:-.05em;color:~ink~}
+#sEx{font-size:1.7rem;font-weight:600;margin-top:.9rem}
+#sAvg{font-size:1.35rem;font-weight:500;color:~dim~;margin-top:.3rem}
+#eList{-webkit-flex:1;flex:1;min-width:0;padding-left:2.4rem}
+.er{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;width:100%;text-align:left;padding:1.05rem 1.7rem}
+.er>b{width:7.2rem;-webkit-flex:none;flex:none;font-size:4rem;line-height:1;font-weight:700;letter-spacing:-.04em}
+.er>b.txt{font-size:2rem;letter-spacing:-.01em}
+.er>b small{display:block;font-size:1.15rem;line-height:1.2;font-weight:500;letter-spacing:0;color:~dim~}
+.er>span{-webkit-flex:1;flex:1;min-width:0;font-size:1.75rem;line-height:1.15;font-weight:600}
+.er>span small{display:block;font-size:1.3rem;font-weight:500;color:~dim~;margin-top:.25rem}
+.er+.er{border-top:2px solid ~line~}
+.er.big{background:~acc~;color:~on~;border-radius:1.8rem;padding:2rem 1.7rem;margin-bottom:.7rem}
+.er.big+.er{border-top:0}
+.er.big>b{font-size:8rem;line-height:.82;width:auto;padding-right:1.8rem}.er.big>b.txt{font-size:3.4rem;line-height:1}
+.er.big>b small{font-size:1.4rem;margin-top:1rem;color:~on~}
+.er.big>span{font-size:2.3rem}.er.big>span small{font-size:1.5rem;color:~on~;margin-top:.5rem}
 .none{font-size:1.8rem;line-height:1.4;color:~dim~;font-weight:500}
 #msg{position:fixed;left:50%;bottom:1.2rem;-webkit-transform:translateX(-50%);transform:translateX(-50%);background:~ink~;color:~bg~;font-size:1.05rem;font-weight:500;padding:.7rem 1.3rem;border-radius:2rem;z-index:50;max-width:90%}
 
 /* verticale */
 .port #pgOggi{-webkit-flex-direction:column;flex-direction:column;}
 .port #left{width:100%;-webkit-flex:1;flex:1;margin:0 0 1.1rem}
-.port #right{-webkit-flex:1.35;flex:1.35}
-.port #eList{-webkit-flex-direction:column;flex-direction:column;}
-.port .er{margin:1rem 0 0}.port .er:first-child{margin:0}
-.port .er>div:first-child{min-height:0}
+.port #right{-webkit-flex:1.1;flex:1.1}
+.port #pgEsami{-webkit-flex-direction:column;flex-direction:column;}
+.port #eCor{width:100%;height:auto;-webkit-flex:1;flex:1;min-height:0}
+.s-tab .er.big>span{font-size:1.9rem}
+#eList.many .er{padding:.6rem 1.7rem}#eList.many .er>b{font-size:3rem}#eList.many .er>b small{font-size:1rem}#eList.many .er>span{font-size:1.5rem}#eList.many .er>span small{font-size:1.15rem;margin-top:.1rem}
+#eList.many .er.big{padding:1.3rem 1.7rem;margin-bottom:.3rem}#eList.many .er.big>b{font-size:6rem}#eList.many .er.big>b small{font-size:1.2rem;margin-top:.7rem}#eList.many .er.big>span{font-size:1.9rem}#eList.many .er.big>span small{font-size:1.3rem}
+.port #eList{width:100%;padding:1rem 0;-webkit-flex:none;flex:none;}
 .port #pMid{-webkit-flex-direction:column;flex-direction:column;-webkit-justify-content:center;justify-content:center}
 .port #pL{width:100%;padding:0 0 2rem}
 .port #pChart{-webkit-flex:none;flex:none;width:100%}
@@ -116,13 +129,12 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 .phone #left{padding:1.6rem 1.4rem 1.4rem}
 .phone #days{font-size:9rem}.phone #days.txt{font-size:4.4rem}
 .phone #exName{font-size:1.75rem;margin-top:1.2rem}
-.phone #wBox{height:15rem}
-.phone #wIn{padding:1.1rem 1.2rem .8rem}.phone #wT{font-size:4rem}.phone #wD{font-size:1.2rem}.phone #wBox .cv{height:7rem}
+.phone #wBox{padding:1rem 1.2rem}.phone #wBox svg{width:2.4rem;height:2.4rem}.phone #wT{font-size:2.3rem}.phone #wD{font-size:1.05rem}.phone .wh{display:none}
 .phone #todoBtn{padding:1.1rem 1.3rem}.phone .td{font-size:1.3rem}.phone .td i{margin-top:.38rem}
 .phone #tabs{margin-top:1.5rem}
-.phone #eList{display:block}.phone .er{display:block;width:100%;padding:1.3rem 1.3rem 1.1rem}
-.phone .er strong,.phone .n4 .er strong{font-size:1.5rem}.phone .er .en b{font-size:5rem}
-.phone #eTxt{font-size:1.15rem}.phone #eSeg i{margin-left:.15rem}.phone #eSeg{margin-left:-.15rem}
+.phone #eCor{height:21rem;margin-top:1rem}.phone #eMid b{font-size:5.4rem}.phone #sEx{font-size:1.25rem}.phone #sAvg{font-size:1.05rem}
+.phone .er{padding:.9rem 1.1rem}.phone .er>b{font-size:2.8rem;width:5rem}.phone .er>span{font-size:1.3rem}.phone .er>span small{font-size:1.05rem}
+.phone .er.big{padding:1.4rem 1.2rem}.phone .er.big>b{font-size:5rem;width:auto}.phone .er.big>span{font-size:1.55rem}
 .phone .tab{width:6.6rem}
 .phone #pMid{display:block;padding-top:1rem}.phone #pKg{font-size:7rem}
 .phone .ps b{font-size:1.5rem}.phone .ps span{font-size:1rem}
@@ -163,8 +175,8 @@ label{display:block;font-size:1.05rem;margin:1.1rem 0 .4rem}
 
 /* Tabellone: caratteri stretti, maiuscole, angoli vivi */
 .s-tab{font-family:"DIN Condensed","Avenir Next Condensed","Roboto Condensed","Arial Narrow",sans-serif}
-.s-tab #exName,.s-tab #daysLbl,.s-tab .td,.s-tab .er strong,.s-tab .tab{text-transform:uppercase}
-.s-tab .btn,.s-tab .chip,.s-tab .fld,.s-tab .tab,.s-tab .er,.s-tab #left,.s-tab #wBox,.s-tab #todoBtn,.s-tab #eSeg i{border-radius:0}
+.s-tab #exName,.s-tab #daysLbl,.s-tab .td,.s-tab .er>span,.s-tab .tab{text-transform:uppercase}
+.s-tab .btn,.s-tab .chip,.s-tab .fld,.s-tab .tab,.s-tab .er,.s-tab #left,.s-tab #wBox,.s-tab #todoBtn{border-radius:0}
 
 /* calendario */
 #cal{position:fixed;left:0;top:0;right:0;bottom:0;background:~bg~;z-index:18;padding:1.6rem 2.2rem;display:-webkit-flex;display:flex}
@@ -297,7 +309,7 @@ label{display:block;font-size:1.05rem;margin:1.1rem 0 .4rem}
     </div>
     <div id="right">
       <button id="wBox" type="button" aria-label="Meteo"></button>
-      <button id="todoBtn" type="button"><small>Da fare oggi</small><div id="todoL"></div></button>
+      <button id="todoBtn" type="button"><span><small>Da fare oggi</small><div id="todoL"></div></span></button>
     </div>
   </div>
   <div id="pgPeso" class="pg hide">
@@ -305,8 +317,8 @@ label{display:block;font-size:1.05rem;margin:1.1rem 0 .4rem}
     <div id="pStats"></div>
   </div>
   <div id="pgEsami" class="pg hide">
+    <div id="eCor"><div id="eLau"></div><div id="eMid"><b id="eN"></b><div id="sEx"></div><div id="sAvg"></div></div></div>
     <div id="eList"></div>
-    <div id="eFoot"><div id="eTxt"><div id="sEx"></div><div id="sAvg"></div></div><div id="eSeg"></div></div>
   </div>
   <div id="tabs"><button id="tOggi" class="tab on" type="button">Oggi</button><button id="tPeso" class="tab" type="button">Peso</button><button id="tEsami" class="tab" type="button">Esami</button></div>
 </div>
@@ -528,6 +540,7 @@ function drawTodo(){
   a=todos();for(i=0;i<a.length;i++)o.push(['',a[i]]);
   for(i=0;i<o.length&&i<4;i++){r=el('div','td');r.appendChild(o[i][0]?el('b','',o[i][0]):el('i'));r.appendChild(el('span','',o[i][1]));b.appendChild(r)}
   if(!o.length)b.appendChild(el('div','td dim','Tocca per scriverle'));
+  b.className='';r=$('todoBtn');if(r.scrollHeight>r.clientHeight+2)b.className='sm'; // tante parole: scrive più piccolo
 }
 $('todoBtn').onclick=function(){var a=todos(),i;for(i=0;i<4;i++)$('td'+i).value=a[i]||'';show('todo',true);$('todo').scrollTop=0};
 $('todoX').onclick=function(){var o=[],i,v;for(i=0;i<4;i++){v=$('td'+i).value.replace(/^\s+|\s+$/g,'');if(v)o.push(v);$('td'+i).blur()}put('todo',o.length?o:null);show('todo',false);fit();if(data)drawTodo()};
@@ -565,62 +578,70 @@ function chart(w){
   h+='<polyline class="gp" points="'+p.join(' ')+'"/><circle class="gd" cx="'+x+'" cy="'+Y(L.k)+'" r="11"/><text class="gn" x="'+Math.min(x,690)+'" y="'+(Y(L.k)-26)+'" text-anchor="middle">'+kg(L.k)+'</text>';
   return h+'</svg>';
 }
-function drawEsami(){
-  var s=chosen(),b=$('eList'),i,e,g,r,c,t,q0,n=0,q=0,sum=0,big=s[0]&&s[0].k;b.innerHTML='';
-  s.sort(function(x,y){return x.day<y.day?-1:x.day>y.day?1:0});b.className=s.length>3?'n4':'';
-  for(i=0;i<s.length;i++)(function(x,prev){
-    g=diff(x.day);q0=prev?Math.round((parse(x.day)-parse(prev.day))/864e5):0;
-    r=el('button','er'+(x.k===big?' big':''));r.type='button';
-    c=el('div');c.appendChild(el('strong','',x.n));c.appendChild(el('em','',longD(parse(x.day))));r.appendChild(c);
-    t=el('div','en');t.appendChild(el('b',g<2?'txt':'',inDays(g)));if(g>1)t.appendChild(el('span','','giorni'));r.appendChild(t);
-    r.appendChild(el('div','ef',!prev?'Il primo da dare':q0===0?'Lo stesso giorno':q0===1?'Il giorno dopo':q0+' giorni dopo il precedente'));
-    r.onclick=function(){if(x.k!==big){var o=[],j;for(j=0;j<s.length;j++)if(s[j].k!==x.k)o.push(s[j].k);put(picksKey(),o);put(mainKey(),x.k);drawExam();drawEsami();say(x.n+' ora è l’esame in grande.')}};b.appendChild(r);
-  })(s[i],s[i-1]);
-  if(!s.length)b.appendChild(el('div','none','Nessun appello in programma. Aggiungi le date da Crescita.'));
-  for(i=0;i<data.exams.length;i++){e=data.exams[i];if(e.passed){n++;if(e.grade){q++;sum+=e.grade}}}
-  i=data.exams.length-n;$('sEx').textContent=n+' esami dati su '+data.exams.length+(i?', '+(i===1?'ne manca 1':'ne mancano '+i):'');$('sAvg').textContent=q?'media '+(sum/q).toFixed(1).replace('.',','):'';
-  b=$('eSeg');b.innerHTML='';for(i=0;i<data.exams.length;i++)b.appendChild(el('i',i<n?'on':''));
+// corona d'alloro: una foglia per ogni esame del piano, si colorano dal basso, un lato alla volta
+function laurel(tot,n,fresh){
+  var per=Math.ceil(tot/2),h='',i,side,k,p,out,f,t,a,x,y,dx,dy,l,w,ang,R=176,X0=250,Y0=232,s;
+  function pt(sd,g,r){var q=g*Math.PI/180;return[X0+sd*r*Math.sin(q),Y0+r*Math.cos(q)]}
+  for(i=0;i<2;i++){side=i?1:-1;s='';for(k=2;k<=156;k+=7){p=pt(side,k,R);s+=(s?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)}h+='<path class="st" d="'+s+'"/>'}
+  for(i=0;i<tot;i++){
+    side=i%2?1:-1;k=Math.floor(i/2);out=k%2===0;
+    f=15+k*(142/Math.max(1,per-1));if(k===per-1)f=156;
+    p=pt(side,f,R);a=f*Math.PI/180;t=k===per-1?0:(out?.66:-.6); // apertura rispetto al ramo
+    dx=side*(Math.cos(a)*Math.cos(t)+Math.sin(a)*Math.sin(t));dy=-Math.sin(a)*Math.cos(t)+Math.cos(a)*Math.sin(t);
+    ang=Math.atan2(dy,dx)*180/Math.PI;l=out?92:76;w=out?20:17;
+    h+='<g transform="translate('+p[0].toFixed(1)+' '+p[1].toFixed(1)+') rotate('+ang.toFixed(1)+')"><path class="lf'+(i<n?' on':i===n?' nx':'')+(fresh&&i===n-1?' new':'')+'" style="-webkit-animation-delay:'+(i*45)+'ms;animation-delay:'+(i*45)+'ms" d="M2 0C'+(l*.22)+' '+(-w*1.25)+' '+(l*.66)+' '+(-w*1.15)+' '+l+' 0C'+(l*.66)+' '+(w*1.15)+' '+(l*.22)+' '+(w*1.25)+' 2 0z"/>'+(i<n?'<path class="lv" d="M10 0H'+(l*.78)+'"/>':'')+'</g>';
+  }
+  return'<svg viewBox="0 0 500 456" role="img" aria-label="'+n+' foglie colorate su '+tot+'">'+h+'</svg>';
 }
+function fitEsami(){ // tante date: righe più basse, così non finiscono sotto i tasti
+  var l=$('eList'),a,b;l.className=l.className.replace(/\s*\bmany\b/g,'');if(!$('pgEsami').clientHeight)return;
+  a=l.getBoundingClientRect();b=$('pgEsami').getBoundingClientRect();
+  if((!/port/.test($('app').className)&&a.top-b.top<innerHeight*.03)||a.bottom>b.bottom+1||l.scrollHeight>l.clientHeight+2)l.className+=' many';
+}
+function drawEsami(){
+  var s=chosen(),b=$('eList'),i,e,g,r,c,n=0,q=0,sum=0,big=s[0]&&s[0].k,tot=data.exams.length,old,m=s.slice(1);b.innerHTML='';
+  m.sort(function(x,y){return x.day<y.day?-1:x.day>y.day?1:0});m=s.slice(0,1).concat(m); // il tuo esame sempre in cima
+  for(i=0;i<m.length;i++)(function(x){
+    g=diff(x.day);r=el('button','er'+(x.k===big?' big':''));r.type='button';
+    c=el('b',g<2?'txt':'',inDays(g));if(g>1)c.appendChild(el('small','','giorni'));r.appendChild(c);
+    c=el('span','',x.n);c.appendChild(el('small','',longD(parse(x.day))));r.appendChild(c);
+    r.onclick=function(){if(x.k!==big){var o=[],j;for(j=0;j<s.length;j++)if(s[j].k!==x.k)o.push(s[j].k);put(picksKey(),o);put(mainKey(),x.k);drawExam();drawEsami();say(x.n+' ora è l\u2019esame in grande.')}};b.appendChild(r);
+  })(m[i]);
+  if(!m.length)b.appendChild(el('div','none','Nessun appello in programma. Aggiungi le date da Crescita.'));
+  for(i=0;i<tot;i++){e=data.exams[i];if(e.passed){n++;if(e.grade){q++;sum+=e.grade}}}
+  $('eN').textContent=n;$('sEx').textContent=n===tot?'tutti dati':'esami su '+tot;$('sAvg').textContent=q?'media '+(sum/q).toFixed(1).replace('.',','):'';
+  old=get(demo?'nDemo':'nEx');g=n+'/'+tot;
+  if(old!==null&&n>old)freshT=Date.now(); // un esame in più dall'ultima volta: la foglia nuova lampeggia per un giorno
+  if(old!==n)put(demo?'nDemo':'nEx',n);
+  g+=Date.now()-freshT<864e5?'f':'';if(g!==lauK){lauK=g;$('eLau').innerHTML=laurel(tot,n,Date.now()-freshT<864e5)}
+  fitEsami();
+}
+var lauK='',freshT=0;
 var PG=['Oggi','Peso','Esami'],pgNow='Oggi';
-function page(p){pgNow=p;$('app').className=($('app').className.replace(/\s*\bo[OPE]\b/g,'')+' o'+p.charAt(0)).replace(/^\s+/,'');for(var i=0;i<3;i++){show('pg'+PG[i],PG[i]===p);$('t'+PG[i]).className='tab'+(PG[i]===p?' on':'')}}
+function page(p){pgNow=p;$('app').className=($('app').className.replace(/\s*\bo[OPE]\b/g,'')+' o'+p.charAt(0)).replace(/^\s+/,'');for(var i=0;i<3;i++){show('pg'+PG[i],PG[i]===p);$('t'+PG[i]).className='tab'+(PG[i]===p?' on':'')}if(p==='Esami')fitEsami()}
 (function(){for(var i=0;i<3;i++)(function(p){$('t'+p).onclick=function(){page(p)}})(PG[i])})();
 
 /* ---- meteo (facoltativo) ---- */
 function sky(c){return c===0?'sereno':c<3?'poco nuvoloso':c===3?'coperto':c<50?'nebbia':c<60?'pioviggine':c<70?'pioggia':c<80?'neve':c<83?'rovesci':c<87?'neve':'temporale'}
-function cloud(x,y,k,o){return'<g transform="translate('+x+' '+y+') scale('+k+')" fill="#fff" fill-opacity="'+o+'"><path d="M22 60a22 22 0 0 1 2-44 34 34 0 0 1 64-4 25 25 0 0 1 8 48z"/></g>'}
-function scene(c,day){ // [colore di sfondo, disegno]
-  function up(x){return'<g transform="translate(134 0) scale(.58)">'+x+'</g>'} // piccolo e in alto: non copre il grafico
-  var i,h='',sun='<circle cx="250" cy="62" r="92" fill="#ffd45a" fill-opacity=".16"/><circle cx="250" cy="62" r="66" fill="#ffd45a" fill-opacity=".22"/><circle cx="250" cy="62" r="42" fill="#ffd45a"/>',
-    moon='<path d="M268 24a40 40 0 1 0 26 62 34 34 0 0 1-26-62z" fill="#f3eccb"/>',star='';
-  for(i=0;i<14;i++)star+='<circle cx="'+(20+(i*83)%290)+'" cy="'+(12+(i*47)%120)+'" r="'+(i%3?1.6:2.6)+'" fill="#fff" fill-opacity=".7"/>';
-  if(c<3){h=day?sun:star+moon;if(c)h+=cloud(170,66,.95,day?.92:.35);return[day?'#1f69ad':'#1b2446',h]}
-  if(c===3||c<50){h=cloud(196,14,1.15,.3)+cloud(120,52,1.25,.5);if(c>3)h+='<path d="M90 150H310M130 168H290" stroke="#fff" stroke-opacity=".4" stroke-width="7" stroke-linecap="round"/>';return[day?'#46596b':'#232c39',c>3?up(h):h]}
-  h=cloud(196,8,1.15,.35)+cloud(118,36,1.3,.6);
-  if(c>=70&&c<80||c>=85&&c<87){for(i=0;i<12;i++)h+='<circle cx="'+(130+(i*53)%160)+'" cy="'+(128+(i*31)%64)+'" r="4.5" fill="#fff"/>';return[day?'#50677e':'#28344a',up(h)]}
-  for(i=0;i<9;i++)h+='<path d="M'+(140+i*17)+' '+(126+(i*29)%34)+'l-8 24" stroke="#9fd3ff" stroke-width="4.5" stroke-linecap="round"/>';
-  if(c>=95)h+='<path d="M214 104l-26 44h22l-12 38 42-52h-24l14-30z" fill="#ffd45a"/>';
-  return[day?'#2c4a66':'#1d2a3d',up(h)];
-}
-function curve(H){ // temperatura delle prossime 12 ore, con la probabilità di pioggia dove conta
-  var i,lo=1e9,hi=-1e9,p=[],h,x,y;if(!H||H.length<13)return'';
-  for(i=0;i<13;i++){lo=Math.min(lo,H[i].t);hi=Math.max(hi,H[i].t)}if(hi-lo<4){x=(hi+lo)/2;lo=x-2;hi=x+2}
-  function X(i){return 26+i*50.6}function Y(t){return 74-(t-lo)/(hi-lo)*36}
-  for(i=0;i<13;i++)p.push(X(i).toFixed(1)+','+Y(H[i].t).toFixed(1));
-  h='<svg class="cv" viewBox="0 0 660 140" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><polygon points="'+X(0)+',104 '+p.join(' ')+' '+X(12)+',104" fill="#fff" fill-opacity=".12"/><polyline points="'+p.join(' ')+'" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>';
-  for(i=0;i<13;i+=3){x=X(i);y=Y(H[i].t);h+='<circle cx="'+x+'" cy="'+y+'" r="6" fill="#fff"/><text x="'+x+'" y="'+(y-14)+'" fill="#fff" font-size="23" font-weight="600" text-anchor="middle">'+Math.round(H[i].t)+'°</text><text x="'+x+'" y="132" fill="#fff" fill-opacity=".85" font-size="20" text-anchor="middle">'+(i?H[i].h+':00':'ora')+'</text>'}
-  for(i=1;i<13;i++)if(H[i].p>=30)h+='<rect x="'+(X(i)-9)+'" y="'+(104-H[i].p*.22)+'" width="18" height="'+(H[i].p*.22)+'" rx="3" fill="#8fd0ff"/>';
-  return h+'</svg>';
-}
+var WI={
+  sun:'<circle cx="12" cy="12" r="4.4"/><path d="M12 3v1.6M12 19.4V21M3 12h1.6M19.4 12H21M5.6 5.6l1.2 1.2M17.2 17.2l1.2 1.2M5.6 18.4l1.2-1.2M17.2 6.8l1.2-1.2"/>',
+  moon:'<path d="M19.5 14.2A8 8 0 0 1 9.8 4.5a8 8 0 1 0 9.7 9.7z"/>',
+  part:'<circle cx="9" cy="8.5" r="3.2"/><path d="M9 2.6v1M3.1 8.5h1M4.8 4.3l.7.7M13.2 4.3l-.7.7M8 19.5h9.2a3.4 3.4 0 0 0 .4-6.8 5 5 0 0 0-9.5 1A3 3 0 0 0 8 19.5z"/>',
+  cloud:'<path d="M7 18.5h10a4 4 0 0 0 .5-8 6 6 0 0 0-11.3 1.2A3.5 3.5 0 0 0 7 18.5z"/>',
+  fog:'<path d="M7 13h10a3.5 3.5 0 0 0 .5-7 5.5 5.5 0 0 0-10.4 1A3 3 0 0 0 7 13zM5 16.5h14M8 20h9"/>',
+  rain:'<path d="M7 14h10a3.7 3.7 0 0 0 .5-7.4A5.7 5.7 0 0 0 6.7 7.8 3.2 3.2 0 0 0 7 14zM8.5 17l-1 3M12.5 17l-1 3M16.5 17l-1 3"/>',
+  snow:'<path d="M7 14h10a3.7 3.7 0 0 0 .5-7.4A5.7 5.7 0 0 0 6.7 7.8 3.2 3.2 0 0 0 7 14zM8 17.5v.1M12 17.5v.1M16 17.5v.1M10 20.5v.1M14 20.5v.1"/>',
+  storm:'<path d="M7 13.5h10a3.7 3.7 0 0 0 .5-7.4A5.7 5.7 0 0 0 6.7 7.3 3.2 3.2 0 0 0 7 13.5zM12.8 13.5l-2.3 4h3l-2 3.8"/>'
+};
+function icon(c,day){return c===0?(day?'sun':'moon'):c<3?(day?'part':'cloud'):c===3?'cloud':c<50?'fog':c<70?'rain':c<80?'snow':c<83?'rain':c<87?'snow':'storm'}
 function drawMeteo(){
-  var b=$('wBox'),d,q,t,x;b.innerHTML='';b.style.background='';
+  var b=$('wBox'),d,q,i;b.innerHTML='';
   if(!get('city')){b.appendChild(el('div','none','Tocca per scegliere la città del meteo'));return}
   if(!W||Date.now()-W.at>108e5){b.appendChild(el('div','none','Meteo non disponibile'));return}
-  q=scene(W.c,W.day);b.style.background=q[0];
-  b.innerHTML='<svg class="sc" viewBox="0 0 320 200" preserveAspectRatio="xMaxYMin meet" aria-hidden="true">'+q[1]+'</svg>';
-  d=el('div');d.id='wIn';t=el('div');t.id='wTop';
-  x=el('div','',W.t+'°');x.id='wT';t.appendChild(x);
-  x=el('div');x.id='wD';q=sky(W.c);x.appendChild(document.createTextNode(q.charAt(0).toUpperCase()+q.slice(1)));x.appendChild(el('br'));x.appendChild(document.createTextNode(W.when||'min '+W.n+'°, max '+W.x+'°'));t.appendChild(x);
-  d.appendChild(t);x=el('div');x.innerHTML=curve(W.H);d.appendChild(x);b.appendChild(d);
+  b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+WI[icon(W.c,W.day)]+'</svg>';
+  d=el('div','',W.t+'°');d.id='wT';b.appendChild(d);
+  d=el('div');d.id='wD';q=sky(W.c);d.appendChild(document.createTextNode(q.charAt(0).toUpperCase()+q.slice(1)));d.appendChild(el('br'));d.appendChild(el('span','dim',W.when||'min '+W.n+'°, max '+W.x+'°'));b.appendChild(d);
+  for(i=3;i<=9;i+=3)if(W.H&&W.H[i]){d=el('div','wh');d.appendChild(el('small','',W.H[i].h+':00'));d.appendChild(document.createTextNode(Math.round(W.H[i].t)+'°'));b.appendChild(d)}
 }
 $('wBox').onclick=function(){if(!get('city')){$('gear').onclick();$('city').focus()}else meteo()};
 function meteo(){
@@ -1054,7 +1075,7 @@ function fit(){
   else if(h>w){R.className='port';R.style.fontSize=Math.min(w/46,h/70)+'px'}
   else{R.className='';R.style.fontSize=Math.min(w/64,h/46)+'px'}
 }
-window.addEventListener('resize',fit,false);
+window.addEventListener('resize',function(){fit();if(data){drawTodo();fitEsami()}},false);
 
 /* ---- schermo intero ---- */
 var DE=document.documentElement,fsGo=DE.requestFullscreen||DE.webkitRequestFullscreen||DE.webkitRequestFullScreen,fsEx=document.exitFullscreen||document.webkitExitFullscreen||document.webkitCancelFullScreen,fsTry=true;
@@ -1069,7 +1090,7 @@ document.addEventListener('fullscreenchange',function(){fsDraw();setTimeout(fit,
 document.addEventListener('webkitfullscreenchange',function(){fsDraw();setTimeout(fit,150)},false);
 
 /* ---- avvio ---- */
-function logout(){show('todo',false);put('todo',null);epoch++;sess=null;demo=false;data=null;busy={};put('sess',null);put('data',null);show('set',false);show('app',false);stopPrev();snd.pause();dayEv=null;ringing=false;put('ringing',null);show('ring2',false);show('alm',false);if(helloAt)helloClose();calClose();evs={};bigOn=false;show('big',false);show('login',true)}
+function logout(){show('todo',false);put('todo',null);epoch++;sess=null;demo=false;data=null;busy={};put('sess',null);put('data',null);show('set',false);show('app',false);lauK='';put('nEx',null);stopPrev();snd.pause();dayEv=null;ringing=false;put('ringing',null);show('ring2',false);show('alm',false);if(helloAt)helloClose();calClose();evs={};bigOn=false;show('big',false);show('login',true)}
 function start(){show('login',false);show('app',true);page('Oggi');drawMeteo();data=demo?makeDemo():get('data');loadVoice();loadDay();drawAlarm();draw();load();meteo();tick()}
 $('loginBox').onsubmit=function(ev){
   ev.preventDefault();var b=$('loginBtn');b.disabled=true;b.textContent='Accesso in corso';show('loginErr',false);
