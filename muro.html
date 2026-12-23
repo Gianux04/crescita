@@ -1173,7 +1173,8 @@ $('loginBox').onsubmit=function(ev){
 $('demoBtn').onclick=function(){demo=true;start()};
 paint();fit();sess=get('sess');
 if(sess)start();else show('login',true);
-tick();setInterval(tick,1000);setInterval(sync,3000);setInterval(function(){load();loadCal();if(alarm().on)loadDay();if(alarm().voc==='paola')loadVoice()},3e5);setInterval(meteo,18e5);
+tick();setInterval(tick,1000);setInterval(sync,3000);setInterval(arm,2e4); // se il suono muto si ferma (per esempio parla Alexa) riparte da solo: tiene vivo anche il Bluetooth
+setInterval(function(){load();loadCal();if(alarm().on)loadDay();if(alarm().voc==='paola')loadVoice()},3e5);setInterval(meteo,18e5);
 document.addEventListener('visibilitychange',function(){if(!document.hidden){tick();load();loadCal()}},false);
 })();
 </script>
