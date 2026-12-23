@@ -48,6 +48,22 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 #wD{padding-left:.7rem;font-size:1.25rem}
 #todoBtn{display:block;width:100%;text-align:left;-webkit-flex:1;flex:1;min-height:0;overflow:hidden;background:~sur~;border-radius:1.8rem;padding:1.8rem 2rem}
 #todoBtn>span{display:block;height:100%}
+#todoBtn.lib{background:none;padding:0}
+.lib #todoL{height:100%;position:relative}.lib svg{width:100%;height:100%;display:block}
+.hm{position:absolute;left:0;right:0;top:50%;-webkit-transform:translateY(-56%);transform:translateY(-56%);text-align:center}
+.hm b{display:block;font-size:7rem;line-height:.85;font-weight:700;letter-spacing:-.05em}.hm span{display:block;font-size:1.6rem;font-weight:600;margin-top:.8rem}
+.phone .lib #todoL{height:21rem}.phone .hm b{font-size:5rem}.phone .hm span{font-size:1.2rem}
+/* cambio pagina: scorre appena */
+@-webkit-keyframes goR{from{opacity:0;-webkit-transform:translateX(2.4rem)}to{opacity:1;-webkit-transform:none}}@keyframes goR{from{opacity:0;transform:translateX(2.4rem)}to{opacity:1;transform:none}}
+@-webkit-keyframes goL{from{opacity:0;-webkit-transform:translateX(-2.4rem)}to{opacity:1;-webkit-transform:none}}@keyframes goL{from{opacity:0;transform:translateX(-2.4rem)}to{opacity:1;transform:none}}
+@-webkit-keyframes goU{from{opacity:0;-webkit-transform:translateY(1.4rem)}to{opacity:1;-webkit-transform:none}}@keyframes goU{from{opacity:0;transform:translateY(1.4rem)}to{opacity:1;transform:none}}
+.goR{-webkit-animation:goR .38s ease-out both;animation:goR .38s ease-out both}.goL{-webkit-animation:goL .38s ease-out both;animation:goL .38s ease-out both}
+.er.goU{-webkit-animation:goU .45s ease-out both;animation:goU .45s ease-out both}
+#card{-webkit-animation:goU .35s ease-out both;animation:goU .35s ease-out both}
+@media (prefers-reduced-motion:reduce){.goR,.goL,.er.goU,#card{-webkit-animation:none;animation:none}}
+#eT{font-size:1.7rem;font-weight:600;padding:0 1.7rem .8rem}
+/* tablet montato al contrario */
+.flip body{-webkit-transform:rotate(180deg);transform:rotate(180deg)}
 #todoBtn small{display:block;font-size:1.3rem;font-weight:500;color:~dim~;margin-bottom:.35rem}
 .td{display:-webkit-flex;display:flex;font-size:2.35rem;line-height:1.2;font-weight:500;padding:.6rem 0}
 .sm .td{font-size:1.65rem;padding:.35rem 0}.sm .td i{margin-top:.6rem!important}
@@ -329,7 +345,7 @@ label{display:block;font-size:1.05rem;margin:1.1rem 0 .4rem}
       <div id="dots" aria-hidden="true"></div>
     </div>
     <div id="right">
-      <button id="todoBtn" type="button"><span><small>Da fare oggi</small><div id="todoL"></div></span></button>
+      <div id="todoBtn"><span><small id="todoT">Da fare oggi</small><div id="todoL"></div></span></div>
     </div>
   </div>
   <div id="pgPeso" class="pg hide">
@@ -368,6 +384,9 @@ label{display:block;font-size:1.05rem;margin:1.1rem 0 .4rem}
   <div id="fsBox"><h3>Schermo intero</h3>
   <p>Nasconde la barra del browser e i tasti in basso. Dopo un riavvio della pagina torna al primo tocco. Per uscire, scorri dal bordo e premi indietro.</p>
   <button id="fsBtn" class="btn sec" type="button" style="margin-top:.8rem"></button></div>
+  <h3>Tablet al contrario</h3>
+  <p>Gira tutto di mezzo giro, per montarlo con la presa dall'altra parte.</p>
+  <button id="flipBtn" class="btn sec" type="button" style="margin-top:.8rem"></button>
   <h3>Stile</h3><div id="hSt" class="wrap"></div><div id="hCo" class="wrap"></div>
   <h3>Orologio a tutto schermo</h3><p>Si apre toccando l'ora. Un altro tocco torna alla home.</p><div id="cSt" class="wrap"></div><div id="cCo" class="wrap"></div>
   <h3>Esame in grande</h3>
@@ -561,10 +580,13 @@ function drawTodo(){
   for(i=0;i<a.length;i++)if(!a[i].ex)o.push([/^\d/.test(a[i].t)?a[i].t.substr(0,5):'',a[i].n]);
   a=todos();for(i=0;i<a.length;i++)o.push(['',a[i]]);
   for(i=0;i<o.length&&i<4;i++){r=el('div','td');r.appendChild(o[i][0]?el('b','',o[i][0]):el('i'));r.appendChild(el('span','',o[i][1]));b.appendChild(r)}
-  if(!o.length)b.appendChild(el('div','td dim','Tocca per scriverle'));
+  show('todoT',!!o.length);$('todoBtn').className=o.length?'':'lib';
+  if(!o.length){ // niente in programma: al suo posto la corona
+    var n=0,tot=data?data.exams.length:0;for(i=0;i<tot;i++)if(data.exams[i].passed)n++;
+    b.className='';if(tot){b.innerHTML=laurel(tot,n,false);r=el('div','hm');r.appendChild(el('b','',''+n));r.appendChild(el('span','','esami su '+tot));b.appendChild(r)}return;
+  }
   b.className='';r=$('todoBtn');if(r.scrollHeight>r.clientHeight+2)b.className='sm'; // tante parole: scrive più piccolo
 }
-$('todoBtn').onclick=function(){var a=todos(),i;for(i=0;i<4;i++)$('td'+i).value=a[i]||'';show('todo',true);$('todo').scrollTop=0};
 $('todoX').onclick=function(){var o=[],i,v;for(i=0;i<4;i++){v=$('td'+i).value.replace(/^\s+|\s+$/g,'');if(v)o.push(v);$('td'+i).blur()}put('todo',o.length?o:null);dirty=true;push();show('todo',false);fit();if(data)drawTodo()};
 
 function kg(n){return(Math.round(n*10)/10).toString().replace('.',',')}
@@ -618,16 +640,20 @@ function laurel(tot,n,fresh){
 function fitEsami(){ // tante date: righe più basse, così non finiscono sotto i tasti
   var l=$('eList'),a,b;l.className=l.className.replace(/\s*\bmany\b/g,'');if(!$('pgEsami').clientHeight)return;
   a=l.getBoundingClientRect();b=$('pgEsami').getBoundingClientRect();
-  if((!/port/.test($('app').className)&&a.top-b.top<innerHeight*.03)||a.bottom>b.bottom+1||l.scrollHeight>l.clientHeight+2)l.className+=' many';
+  if(flipped())a={top:-a.bottom,bottom:-a.top},b={top:-b.bottom,bottom:-b.top};
+  if((!/port/.test(document.documentElement.className)&&a.top-b.top<innerHeight*.03)||a.bottom>b.bottom+1||l.scrollHeight>l.clientHeight+2)l.className+=' many';
 }
 function drawEsami(){
-  var s=chosen(),b=$('eList'),i,e,g,r,c,n=0,q=0,sum=0,big=s[0]&&s[0].k,tot=data.exams.length,old,m=s.slice(1);b.innerHTML='';
+  var s=chosen(),b=$('eList'),i,e,g,r,c,n=0,q=0,sum=0,big=s[0]&&s[0].k,tot=data.exams.length,old,m=s.slice(1);
+  if(fil&&fil.d&&Date.now()-fil.at<1500)return; // non interrompere l'animazione
+  if(fil)fil.d=true;b.innerHTML='';
   m.sort(function(x,y){return x.day<y.day?-1:x.day>y.day?1:0});m=s.slice(0,1).concat(m); // il tuo esame sempre in cima
+  if(fil){m=[];e=upcoming();for(i=0;i<e.length&&m.length<6;i++)if(fil.k.indexOf(e[i].k)>=0)m.push(e[i]);if(m.length){big=m[0].k;b.appendChild(el('div','',fil.t||'Appelli')).id='eT'}else{fil=null;m=s}}
   for(i=0;i<m.length;i++)(function(x){
-    g=diff(x.day);r=el('button','er'+(x.k===big?' big':''));r.type='button';
+    g=diff(x.day);r=el('button','er'+(x.k===big?' big':''));r.type='button';if(fil){r.className+=' goU';r.style.webkitAnimationDelay=r.style.animationDelay=i*90+'ms'}
     c=el('b',g<2?'txt':'',inDays(g));if(g>1)c.appendChild(el('small','','giorni'));r.appendChild(c);
     c=el('span','',x.n);c.appendChild(el('small','',longD(parse(x.day))));r.appendChild(c);
-    r.onclick=function(){if(x.k!==big){var o=[],j;for(j=0;j<s.length;j++)if(s[j].k!==x.k)o.push(s[j].k);put(picksKey(),o);put(mainKey(),x.k),dirty=true,push();drawExam();drawEsami();say(x.n+' ora è l\u2019esame in grande.')}};b.appendChild(r);
+    r.onclick=function(){if(x.k!==big){var o=[],j;for(j=0;j<s.length;j++)if(s[j].k!==x.k)o.push(s[j].k);put(picksKey(),o);put(mainKey(),x.k),dirty=true,push();fil=null;drawExam();drawEsami();say(x.n+' ora è l\u2019esame in grande.')}};b.appendChild(r);
   })(m[i]);
   if(!m.length)b.appendChild(el('div','none','Nessun appello in programma. Aggiungi le date da Crescita.'));
   for(i=0;i<tot;i++){e=data.exams[i];if(e.passed){n++;if(e.grade){q++;sum+=e.grade}}}
@@ -638,7 +664,7 @@ function drawEsami(){
   g+=Date.now()-freshT<864e5?'f':'';if(g!==lauK){lauK=g;$('eLau').innerHTML=laurel(tot,n,Date.now()-freshT<864e5)}
   fitEsami();
 }
-var lauK='',freshT=0;
+var lauK='',freshT=0,fil=null; // fil: gli appelli chiesti a voce, al posto di quelli scelti
 function drawAbi(){ // gli ultimi 7 giorni: si spuntano da Crescita, qui si guardano
   var b=$('aL'),h=data.habits||[],i,j,d=[],r,c,n,tot=0,t=habDay(),s=$('aSum'),x;b.innerHTML='';s.innerHTML='';
   if(!h.length){s.appendChild(el('span','dim','Nessuna abitudine attiva in Crescita.'));return}
@@ -679,7 +705,9 @@ function command(r){
   touched=Date.now();awakeUntil=Date.now()+6e4;awake();load();cardHide();if(calOn)calClose();show('set',false);show('todo',false);
   if(r.page==='Orologio'){bigOn=true;show('cbar',false)}
   else if(r.page){bigOn=false;for(var i=0;i<PG.length;i++)if(PG[i]===r.page)page(r.page);if(r.page==='Calendario')$('calBtn').onclick()}
-  if(r.card&&r.card.l)cardShow(r.card);tick();
+  if(r.card&&r.card.l)cardShow(r.card);
+  if(r.card&&r.card.e&&r.card.e.length){fil={k:r.card.e,t:r.card.t,at:Date.now(),d:false};if(data)drawEsami()}
+  tick();
 }
 function cardShow(c){
   var b=$('card'),i,d,x;b.innerHTML='';if(c.t)b.appendChild(el('h1','',c.t));
@@ -689,7 +717,10 @@ function cardShow(c){
 function cardHide(){clearTimeout(cardT);$('card').className='hide'}
 $('card').onclick=cardHide;
 var PG=['Oggi','Peso','Esami','Abitudini'],pgNow='Oggi';
-function page(p){pgNow=p;$('app').className=($('app').className.replace(/\s*\bo[OPEA]\b/g,'')+' o'+p.charAt(0)).replace(/^\s+/,'');for(var i=0;i<PG.length;i++){show('pg'+PG[i],PG[i]===p);$('t'+PG[i]).className='tab'+(PG[i]===p?' on':'')}if(p==='Esami')fitEsami()}
+function page(p){
+  var e=$('pg'+p),a=PG.indexOf(p),z=PG.indexOf(pgNow);if(fil){fil=null;if(data)drawEsami()}
+  e.className='pg';if(a!==z){e.offsetWidth;e.className='pg '+(a>z?'goR':'goL')}
+  pgNow=p;$('app').className=($('app').className.replace(/\s*\bo[OPEA]\b/g,'')+' o'+p.charAt(0)).replace(/^\s+/,'');for(var i=0;i<PG.length;i++){show('pg'+PG[i],PG[i]===p);$('t'+PG[i]).className='tab'+(PG[i]===p?' on':'')}if(p==='Esami')fitEsami()}
 (function(){for(var i=0;i<PG.length;i++)(function(p){$('t'+p).onclick=function(){page(p)}})(PG[i])})();
 
 /* ---- meteo (facoltativo) ---- */
@@ -1001,7 +1032,7 @@ function padEnd(good){ // il disegno resta un attimo: onda se giusto, scossa se 
 }
 function padNew(){clearTimeout(padT);shown='';padReset()}
 var cur='',drawing=false;
-function at(e){var t=e.touches&&e.touches[0]||e,r=$('pad').getBoundingClientRect();return[(t.clientX-r.left)/r.width*300,(t.clientY-r.top)/r.height*300]}
+function at(e){var t=e.touches&&e.touches[0]||e,r=$('pad').getBoundingClientRect(),x=(t.clientX-r.left)/r.width*300,y=(t.clientY-r.top)/r.height*300;return flipped()?[300-x,300-y]:[x,y]}
 function hit(p){
   var i,x,y,l,m;for(i=0;i<9;i++){x=p[0]-50-100*(i%3);y=p[1]-50-100*Math.floor(i/3);
     if(x*x+y*y<1225&&cur.indexOf(''+i)<0){
@@ -1138,12 +1169,14 @@ function tick(){
   if(k!==lastDay){lastDay=k;draw();load()}
 }
 document.addEventListener('touchstart',function(){if(awakeUntil>Date.now())awakeUntil=Date.now()+6e4},false);
+function flipped(){return!!get('flip')}
 function fit(){
   var w=window.innerWidth,h=window.innerHeight,R=document.documentElement;
   var a=document.activeElement;if(a&&a.tagName==='INPUT')return; // tastiera aperta
   if(w<600){R.className='port phone';R.style.fontSize='15px'}
   else if(h>w){R.className='port';R.style.fontSize=Math.min(w/46,h/70)+'px'}
   else{R.className='';R.style.fontSize=Math.min(w/64,h/46)+'px'}
+  if(flipped())R.className+=' flip';
 }
 window.addEventListener('resize',function(){fit();if(data){drawTodo();drawAbi();fitEsami()}},false);
 
@@ -1152,6 +1185,8 @@ var DE=document.documentElement,fsGo=DE.requestFullscreen||DE.webkitRequestFulls
 function fsIs(){return!!(document.fullscreenElement||document.webkitFullscreenElement||document.webkitCurrentFullScreenElement)}
 function fsEnter(){try{var p=fsGo.call(DE,{navigationUI:'hide'});if(p&&p['catch'])p['catch'](function(){})}catch(e){}}
 function fsDraw(){$('fsBtn').textContent=fsIs()?'Esci da schermo intero':'Attiva schermo intero'}
+function flipDraw(){$('flipBtn').textContent=flipped()?'Rimetti dritto':'Capovolgi lo schermo'}
+flipDraw();$('flipBtn').onclick=function(ev){ev.stopPropagation();put('flip',flipped()?null:1);flipDraw();fit();if(data)draw()};
 show('fsBox',!!fsGo);fsDraw();
 $('fsBtn').onclick=function(ev){ev.stopPropagation();if(fsIs()){put('fs',null);fsEx.call(document)}else{put('fs',1);fsTry=false;fsEnter()}};
 // il browser lo permette solo dopo un tocco: riprova una volta a ogni apertura della pagina
